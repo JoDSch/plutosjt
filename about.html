@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — PlutosJT Ltd.</title>
+  <meta name="description" content="PlutosJT Ltd. builds software for the whole family — educational, safe, and worth the time. Founded in the UK in 2025 by Jo Dourou Schrader." />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+
+    /* ── About-page-specific styles ────────────────────── */
+
+    .about-hero {
+      padding: 3.5rem 0 2.5rem;
+      text-align: center;
+    }
+
+    .about-hero .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--stardust);
+      background: color-mix(in oklab, var(--stardust) 12%, transparent);
+      border: 1px solid color-mix(in oklab, var(--stardust) 30%, transparent);
+      border-radius: 999px;
+      padding: 0.3rem 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .about-hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      text-shadow: 0 0 24px color-mix(in oklab, var(--stardust) 60%, transparent);
+      margin-bottom: 1rem;
+    }
+
+    .about-hero h1 span { color: var(--stardust); }
+
+    .about-hero .lead {
+      color: var(--muted-fg);
+      max-width: 580px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    /* ── Split layout (text + image) ─────────────────── */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      margin-bottom: 4rem;
+    }
+
+    .split.reverse { direction: rtl; }
+    .split.reverse > * { direction: ltr; }
+
+    @media (max-width: 640px) {
+      .split, .split.reverse { grid-template-columns: 1fr; direction: ltr; }
+      .split.reverse > * { direction: ltr; }
+    }
+
+    .split-text h2 {
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .split-text h2 span { color: var(--stardust); }
+
+    .split-text p {
+      color: var(--muted-fg);
+      font-size: 0.95rem;
+      line-height: 1.75;
+      margin-bottom: 0.85rem;
+    }
+
+    .split-text p:last-child { margin-bottom: 0; }
+
+    /* ── Photo placeholder ───────────────────────────── */
+    .photo-placeholder {
+      aspect-ratio: 4 / 3;
+      border-radius: calc(var(--radius) + 4px);
+      border: 2px dashed var(--border);
+      background: oklch(0.20 0.05 200 / 0.5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      color: var(--muted-fg);
+      font-size: 0.8rem;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .photo-placeholder svg {
+      width: 32px;
+      height: 32px;
+      opacity: 0.4;
+    }
+
+    .photo-placeholder span {
+      opacity: 0.5;
+      font-size: 0.75rem;
+      max-width: 160px;
+      line-height: 1.4;
+    }
+
+    /* ── Actual photos (swap class once images are provided) */
+    .photo-real {
+      aspect-ratio: 4 / 3;
+      border-radius: calc(var(--radius) + 4px);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .photo-real img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Portrait variant for the founder card */
+    .photo-portrait {
+      aspect-ratio: 3 / 4;
+    }
+
+    /* ── Divider with label ───────────────────────────── */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 4rem 0 2.5rem;
+    }
+
+    .section-divider::before,
+    .section-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .section-divider span {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted-fg);
+      white-space: nowrap;
+    }
+
+    /* ── Values grid ─────────────────────────────────── */
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 4rem;
+    }
+
+    .value-card {
+      padding: 1.5rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .value-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: color-mix(in oklab, var(--accent) 14%, transparent);
+      display: grid;
+      place-items: center;
+    }
+
+    .value-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--accent);
+      stroke-width: 1.75;
+    }
+
+    .value-card h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .value-card p {
+      font-size: 0.85rem;
+      color: var(--muted-fg);
+      line-height: 1.6;
+    }
+
+    /* ── Founder card ────────────────────────────────── */
+    .founder-card {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 2.25rem;
+      align-items: start;
+      padding: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    @media (max-width: 560px) {
+      .founder-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .founder-card .photo-placeholder,
+    .founder-card .photo-real {
+      aspect-ratio: 3 / 4;
+      border-radius: var(--radius);
+    }
+
+    .founder-info .name {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .founder-info .title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--stardust);
+      margin-bottom: 1rem;
+    }
+
+    .founder-info p {
+      font-size: 0.9rem;
+      color: var(--muted-fg);
+      line-height: 1.75;
+      margin-bottom: 0.75rem;
+    }
+
+    /* ── Product card ────────────────────────────────── */
+    .product-card {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.5rem;
+      align-items: center;
+      padding: 1.75rem;
+      margin-bottom: 4rem;
+      text-decoration: none;
+      color: var(--fg);
+      transition: transform 0.15s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    .product-logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--stardust), oklch(0.65 0.20 30));
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .product-logo svg {
+      width: 34px;
+      height: 34px;
+      stroke: oklch(0.18 0.05 35);
+      stroke-width: 1.75;
+    }
+
+    .product-info .product-name {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .product-info .product-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--stardust);
+      background: color-mix(in oklab, var(--stardust) 12%, transparent);
+      border: 1px solid color-mix(in oklab, var(--stardust) 28%, transparent);
+      border-radius: 999px;
+      padding: 0.2rem 0.65rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .product-info p {
+      font-size: 0.9rem;
+      color: var(--muted-fg);
+      line-height: 1.65;
+      max-width: 500px;
+    }
+
+    @media (max-width: 480px) {
+      .product-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="stars" id="stars" aria-hidden="true"></div>
+
+  <header>
+    <div class="container">
+      <div class="inner">
+        <a href="/" class="logo">
+          <span class="logo-wordmark">
+            <img src="images/quiblo-logo.jpg" alt="Quiblo" />
+          </span>
+        </a>
+        <span class="logo-sub">About Us</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <!-- Hero -->
+      <section class="about-hero">
+        <div class="eyebrow">PlutosJT Ltd. — Founded 2025</div>
+        <h1>Software that <span>families deserve.</span></h1>
+        <p class="lead">
+          We build products designed for the whole family — educational, safe, and worth every minute of screen time.
+          Based in the United Kingdom. Driven by two small boys who deserved better.
+        </p>
+      </section>
+
+      <!-- Origin story -->
+      <div class="section-divider"><span>Our story</span></div>
+
+      <div class="split">
+        <div class="split-text">
+          <h2>It started with a <span>tablet and a bedtime.</span></h2>
+          <p>
+            In the summer of 2025, Jo Dourou Schrader watched her two sons — then aged three and six — settle in front of a screen for the evening. They weren't playing. They weren't learning. They were scrolling, tapping, and being fed a stream of content engineered to keep them there.
+          </p>
+          <p>
+            She turned it off. They protested. And she spent the rest of the night thinking about why that was so hard — not because her boys were addicted, but because the alternatives were worse. Educational apps felt like homework. Safe apps were boring. The good stuff wasn't good enough.
+          </p>
+          <p>
+            She's a builder of things — products, teams, habits, mindsets. When she couldn't find what her family needed, building it herself was the only logical answer.
+          </p>
+        </div>
+
+        <div class="photo-real">
+          <img src="images/boys.jpg" alt="The inspiration behind PlutosJT" />
+        </div>
+      </div>
+
+      <div class="split reverse">
+        <div class="photo-real">
+          <img src="images/jo-working.jpg" alt="Jo building PlutosJT" />
+        </div>
+
+        <div class="split-text">
+          <h2>Built in the UK, <span>built for families everywhere.</span></h2>
+          <p>
+            PlutosJT Ltd. was incorporated in 2025. The name is a nod to the two things that drive the work: family (JT, for the boys) and the idea that great things can come from unexpected places — small, overlooked, and full of potential, just like Pluto.
+          </p>
+          <p>
+            The mission is simple: build software products that sit at the intersection of entertainment, education, mindset, and personal development. Products the whole family can use — not despite it being screen time, but because it's good screen time.
+          </p>
+          <p>
+            Every product PlutosJT ships is designed around one question: <em>would you hand this to your child without hesitation?</em> If the answer is yes, it ships. If not, it doesn't.
+          </p>
+        </div>
+      </div>
+
+      <!-- Values -->
+      <div class="section-divider"><span>What we stand for</span></div>
+
+      <div class="values-grid">
+
+        <div class="panel value-card">
+          <div class="value-icon"><i data-lucide="shield"></i></div>
+          <h3>Safe by default</h3>
+          <p>No advertising, no in-app chat, no dark patterns. Every product is designed so parents can hand it over without a second thought.</p>
+        </div>
+
+        <div class="panel value-card">
+          <div class="value-icon"><i data-lucide="brain"></i></div>
+          <h3>Learning through play</h3>
+          <p>The best education doesn't feel like education. We hide the curriculum inside the fun — so children learn without noticing.</p>
+        </div>
+
+        <div class="panel value-card">
+          <div class="value-icon"><i data-lucide="users"></i></div>
+          <h3>For every age</h3>
+          <p>Products that a six-year-old and their parent can genuinely enjoy together. Screen time as connection, not escape.</p>
+        </div>
+
+        <div class="panel value-card">
+          <div class="value-icon"><i data-lucide="leaf"></i></div>
+          <h3>Good for the world</h3>
+          <p>Where we can, we give back. Quiblo plants a real tree with every purchase. Small actions, compounded.</p>
+        </div>
+
+      </div>
+
+      <!-- Founder -->
+      <div class="section-divider"><span>The founder</span></div>
+
+      <div class="panel founder-card">
+
+        <div class="photo-real photo-portrait">
+          <img src="images/jo.jpg" alt="Jo Dourou Schrader" />
+        </div>
+
+        <div class="founder-info">
+          <div class="name">Jo Dourou Schrader</div>
+          <div class="title">IT &amp; Finance Professional &amp; Executive · Life Coach · Founder, PlutosJT Ltd.</div>
+          <p>
+            Jo is a software developer, founder, and mother of two based in the United Kingdom. She founded PlutosJT in 2025 after identifying a gap that was personal before it was professional: there simply weren't enough digital products she could trust with her children's attention.
+          </p>
+          <p>
+            Her background is in building software products from the ground up — from design through to deployment. PlutosJT is the convergence of that technical experience and the very human motivation of wanting something better for her family.
+          </p>
+          <p>
+            Quiblo is the first product to come out of that conviction. It won't be the last.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Product -->
+      <div class="section-divider"><span>Our first product</span></div>
+
+      <a href="/" class="panel product-card">
+        <div class="product-logo" style="background:white;padding:6px;">
+          <img src="images/quiblo-logo.jpg" alt="Quiblo" style="width:100%;height:100%;object-fit:contain;border-radius:10px;" />
+        </div>
+        <div class="product-info">
+          <div class="product-name">Quiblo</div>
+          <div class="product-tag">Available on the App Store</div>
+          <p>
+            A weekly ecological jigsaw puzzle game for the whole family. Solve puzzles, unlock real ecology facts, and compete on time-based leaderboards — safely, without ads, and with a new challenge every Monday. $1 of every purchase plants a tree.
+          </p>
+        </div>
+      </a>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="mailto:plutosjt@gmail.com">Contact</a>
+      </div>
+      <div>&copy; 2026 PlutosJT Ltd. Quiblo is available on the App Store.</div>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    const container = document.getElementById('stars');
+    for (let i = 0; i < 28; i++) {
+      const s = document.createElement('span');
+      s.className = 'star';
+      s.style.cssText = [
+        `left:${Math.random() * 100}%`,
+        `top:${Math.random() * 100}%`,
+        `--dur:${(2.5 + Math.random() * 3).toFixed(1)}s`,
+        `--delay:${(Math.random() * 4).toFixed(1)}s`,
+        `width:${Math.random() < 0.3 ? 3 : 2}px`,
+        `height:${Math.random() < 0.3 ? 3 : 2}px`,
+      ].join(';');
+      container.appendChild(s);
+    }
+  </script>
+
+</body>
+</html>

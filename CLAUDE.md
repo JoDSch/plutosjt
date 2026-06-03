@@ -28,18 +28,21 @@ No build step — pure HTML/CSS/JS. Edit and reload.
 - **Support URL** → `https://plutosjt.com`
 - **Privacy Policy URL** → `https://plutosjt.com/privacy.html`
 
-## Branding — must match the Quiblo app
-
-Source of truth is `/Users/jodourouschrader/Developer/quiblo/src/styles.css`.
+## Branding — PlutosJT brand palette
 
 | Token | Value | Use |
 |---|---|---|
-| Background | `oklch(0.16 0.04 200)` | Page background |
-| Foreground | `oklch(0.98 0.02 140)` | Body text |
-| `--stardust` | `oklch(0.82 0.17 50)` | Warm coral/gold — CTAs, accents |
-| `--accent` | `oklch(0.80 0.18 165)` | Sea green — links, icon strokes |
-| `--muted-fg` | `oklch(0.78 0.04 160)` | Secondary text |
-| Panel | semi-transparent dark + `backdrop-filter: blur(12px)` + purple-tinted border | Cards |
+| `--bg` | `#F7F1E8` | Warm cream page background |
+| `--fg` | `#2A2420` | Body text |
+| `--primary` | `#4A5D3F` | Deep Olive — links, icon strokes |
+| `--primary-hover` | `#3A4A32` | Olive Deep — hover state |
+| `--accent` | `#C67B5C` | Terracotta — accent colour |
+| `--accent-hover` | `#A8624A` | Terracotta Deep — hover state |
+| `--stardust` | `#B5651D` | Warm Clay — CTAs, highlights, dots |
+| `--stardust-hover` | `#92511A` | Clay Deep — hover state |
+| `--muted-fg` | `#7A6A5E` | Secondary text |
+| `--border` | `rgba(120,95,70,0.2)` | Subtle warm border |
+| Panel | `rgba(255,250,243,0.85)` + `backdrop-filter: blur(12px)` + warm border | Cards |
 | Radius | `0.875rem` | All rounded corners |
 
 Fonts (Google Fonts CDN):
